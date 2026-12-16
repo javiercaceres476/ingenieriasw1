@@ -86,34 +86,92 @@ layout: default
 
 ![Diagrama de despliegue](Diagrama/despliegue.png)
 
-El sistema estará compuesto por un dispositivo cliente, un servidor de aplicaciones y una base de datos.
+El diagrama de despliegue representa la infraestructura tecnológica necesaria para ejecutar el sistema StockMini.
 
-El usuario accederá al sistema mediante un navegador web desde una computadora.
+Inicialmente, la aplicación y la base de datos podrán instalarse en una misma computadora, considerando los recursos limitados del Minisúper La Candelaria.
 
-El servidor de aplicaciones ejecutará el sistema desarrollado en Java y Spring Boot, utilizando el servidor web Apache Tomcat integrado. Este componente será responsable de procesar las solicitudes y ejecutar las operaciones del inventario.
+### Nodos y artefactos desplegados
 
-La base de datos MySQL almacenará la información de los productos, categorías, usuarios, roles y movimientos.
+| Nodo | Artefacto o componente desplegado | Responsabilidad |
+|---|---|---|
+| Dispositivo cliente | Navegador web | Permitir al usuario acceder a las interfaces del sistema. |
+| Servidor de aplicaciones | stockmini.jar | Ejecutar la aplicación desarrollada en Java y Spring Boot. |
+| Servidor web | Apache Tomcat integrado | Recibir y procesar las solicitudes HTTP o HTTPS. |
+| Servidor de base de datos | MySQL y esquema stockmini | Almacenar los productos, usuarios, categorías, roles y movimientos. |
+| Almacenamiento de respaldo | Archivos de copia de seguridad SQL | Conservar copias de seguridad de la información. |
+| GitHub Pages | index.html, documentación, diagramas y prototipo HTML | Publicar las entregas académicas del proyecto. |
 
-La comunicación entre el navegador y el servidor se realizará mediante HTTP o HTTPS, mientras que la comunicación entre la aplicación y la base de datos se realizará mediante JDBC y Spring Data JPA.
+### Conexiones y protocolos
 
-Inicialmente, la aplicación y la base de datos podrán ejecutarse en un mismo equipo, reduciendo los costos de infraestructura. Para la implementación definitiva será necesario disponer de una computadora, debido a que actualmente el minisúper no cuenta con un equipo destinado al control del inventario.
+| Origen | Destino | Protocolo |
+|---|---|---|
+| Navegador web | Servidor de aplicaciones | HTTP local, puerto 8080; HTTPS si se habilita acceso mediante red. |
+| Aplicación Spring Boot | MySQL | JDBC sobre TCP/IP, puerto 3306. |
+| Navegador web | GitHub Pages | HTTPS. |
 
-GitHub Pages será utilizado para publicar la documentación y los prototipos del proyecto, mientras que la aplicación definitiva deberá ejecutarse en un entorno compatible con Java y MySQL.
+El usuario accederá al sistema mediante un navegador web. Spring Boot procesará las solicitudes y se comunicará con MySQL mediante Spring Data JPA y JDBC.
+
+El acceso a la base de datos estará restringido a la aplicación, evitando que los usuarios se conecten directamente a MySQL.
+
+Se realizarán copias de seguridad periódicas de la base de datos para reducir el riesgo de pérdida de información.
+
+Debido a que el minisúper actualmente no cuenta con una computadora destinada al control de inventario, será necesario disponer de un equipo para la implementación definitiva.
+
+GitHub Pages se utilizará exclusivamente para publicar la documentación y el prototipo estático. La aplicación definitiva deberá ejecutarse en un entorno compatible con Java y MySQL.
 
 ---
 
 ## 8. Plan de pruebas
 
+El plan de pruebas tiene como finalidad verificar el cumplimiento de los requisitos funcionales, no funcionales y las reglas del negocio definidos durante la etapa de Análisis.
+
 | Tipo de prueba | Alcance | Criterio de éxito |
 |---|---|---|
-| Pruebas unitarias | Validación de cantidades, actualización del stock, detección de bajo stock y reglas del negocio. | Cobertura mínima del 70% de la capa de servicios y aprobación de los casos críticos. |
-| Pruebas de integración | Comunicación entre controladores, servicios, repositorios y base de datos MySQL. | Los datos se almacenan y recuperan correctamente, sin inconsistencias. |
-| Pruebas funcionales | Registro de productos, entradas, salidas, búsquedas, inventario y gestión de usuarios. | Cumplimiento de los requisitos funcionales definidos durante el análisis. |
-| Pruebas de seguridad | Inicio de sesión, almacenamiento de contraseñas y permisos según roles. | Los usuarios no autorizados no pueden acceder a funciones restringidas. |
-| Pruebas de rendimiento | Consultas y registro de movimientos con hasta 5.000 productos. | Tiempo de respuesta inferior a 2 segundos. |
-| Pruebas de usabilidad | Navegación, formularios y facilidad de utilización. | El usuario puede registrar un movimiento en un máximo de tres pasos principales. |
-| Pruebas de recuperación | Copias de seguridad y restauración de la base de datos. | La información puede recuperarse correctamente. |
-| Pruebas de aceptación | Validación de las funcionalidades principales con la propietaria del minisúper. | La cliente confirma que el sistema responde a las necesidades identificadas. |
+| Pruebas unitarias | Métodos y servicios responsables de validar productos, cantidades y movimientos. | Cobertura mínima propuesta del 70% de la capa de servicios y aprobación de los casos críticos. |
+| Pruebas de integración | Comunicación entre controladores, servicios, repositorios y MySQL. | Los datos se almacenan correctamente y las transacciones se revierten ante errores. |
+| Pruebas funcionales | Registro de productos, entradas, salidas, búsquedas, inventario y gestión de usuarios. | Cumplimiento de los requisitos funcionales RF-01 a RF-12. |
+| Pruebas de seguridad | Autenticación, contraseñas y permisos según roles. | Ningún usuario puede acceder a funcionalidades no autorizadas. |
+| Pruebas de rendimiento | Consultas y operaciones con hasta 5.000 productos. | Tiempo de respuesta inferior a dos segundos en el entorno de prueba definido. |
+| Pruebas de usabilidad | Navegación, formularios y registro de movimientos. | Registro de entradas y salidas en un máximo de tres pasos principales. |
+| Pruebas de recuperación | Copias de seguridad y restauración de MySQL. | Recuperación íntegra de los datos almacenados. |
+| Pruebas de aceptación | Validación de los casos de uso principales con la propietaria y los encargados del minisúper. | Los usuarios validan los flujos principales y confirman que responden a las necesidades identificadas. |
+
+### Casos de prueba y trazabilidad
+
+| ID | Requisito o caso de uso | Caso de prueba | Resultado esperado |
+|---|---|---|---|
+| CP-01 | RF-01 / CU-02 | Registrar un producto con stock inicial de 10 unidades. | Se registra el producto y su entrada inicial. |
+| CP-02 | RN-01 | Registrar un producto con código duplicado. | El sistema rechaza el registro. |
+| CP-03 | RF-02 / CU-03 | Modificar el nombre y stock mínimo de un producto. | Se actualizan los datos sin modificar directamente el stock actual. |
+| CP-04 | RF-03 / RN-06 | Desactivar un producto. | El producto queda inactivo, conserva su historial y no admite nuevos movimientos. |
+| CP-05 | RF-04 / CU-05 | Buscar productos por nombre, código o categoría. | Se muestran los resultados correspondientes. |
+| CP-06 | RF-05 / RF-07 | Registrar una entrada de 10 unidades con stock inicial de 20. | El stock aumenta a 30 unidades y se registra el movimiento. |
+| CP-07 | RF-06 / RF-07 | Registrar una salida de 5 unidades con stock inicial de 20. | El stock disminuye a 15 unidades y se registra el movimiento. |
+| CP-08 | RN-02 / RN-03 / RN-04 | Registrar cantidades inválidas, salidas superiores al stock o salidas sin motivo. | El sistema rechaza cada operación sin modificar las existencias. |
+| CP-09 | RF-08 / RN-05 | Consultar un producto con stock de 3 y mínimo de 10; comprobar también un producto con stock igual al mínimo. | Se muestra un faltante de 7 unidades en el primer caso y no se genera alerta en el segundo. |
+| CP-10 | RF-09 / CU-09 | Consultar el inventario actual. | Se muestran las cantidades y estados correctos. |
+| CP-11 | RF-10 / RN-07 / RN-08 | Consultar el historial e intentar modificar un movimiento registrado. | Los filtros funcionan y el movimiento conserva su fecha, usuario y datos originales. |
+| CP-12 | RF-11 / RNF-02 | Iniciar sesión con credenciales válidas, incorrectas y cuentas desactivadas. | Solo los usuarios activos con credenciales correctas acceden al sistema. |
+| CP-13 | RF-12 / RN-09 / RN-10 | Crear un usuario y verificar los permisos del Encargado. | El usuario recibe el rol asignado y no accede a funciones restringidas. |
+| CP-14 | RNF-05 | Simular un error de persistencia o dos salidas simultáneas. | Se mantiene la consistencia del inventario y no se generan existencias negativas. |
+| CP-15 | RNF-01 / RNF-07 | Consultar el inventario con 5.000 productos en el equipo objetivo. | La consulta responde en menos de dos segundos. |
+| CP-16 | RNF-03 / RNF-04 | Registrar un movimiento utilizando un navegador web. | La operación se completa en un máximo de tres pasos. |
+| CP-17 | RNF-06 | Realizar y restaurar una copia de seguridad. | Se recuperan correctamente los productos, usuarios y movimientos. |
+| CP-18 | RNF-08 | Modificar una regla de negocio en la capa de servicios. | El cambio no requiere modificaciones innecesarias en las demás capas y las pruebas de regresión se aprueban. |
+
+### Herramientas previstas
+
+| Herramienta | Utilización |
+|---|---|
+| JUnit 5 | Ejecución de pruebas unitarias. |
+| Mockito | Simulación de dependencias y repositorios. |
+| Spring Boot Test | Ejecución de pruebas de integración. |
+| Spring Security Test | Verificación de autenticación y permisos. |
+| MySQL de prueba | Validación de consultas, restricciones y transacciones. |
+| Postman | Verificación de solicitudes y respuestas HTTP. |
+| Navegadores web | Pruebas de interfaz, navegación y compatibilidad. |
+
+Los casos de prueba corresponden a la planificación de la etapa de diseño. Su ejecución y validación se realizarán durante la implementación del sistema.
 
 ---
 
@@ -121,19 +179,38 @@ GitHub Pages será utilizado para publicar la documentación y los prototipos de
 
 | Componente | Tecnología confirmada | Justificación final |
 |---|---|---|
-| Lenguaje de programación | Java | Permite desarrollar aplicaciones utilizando programación orientada a objetos y organizar el sistema mediante clases y componentes. |
-| Framework | Spring Boot | Facilita el desarrollo de aplicaciones web y la implementación de una arquitectura en capas. |
-| Base de datos | MySQL | Permite almacenar información de manera organizada y garantizar la integridad de los movimientos del inventario. |
-| Frontend | HTML, CSS y JavaScript | Permite desarrollar interfaces web sencillas, intuitivas y accesibles desde un navegador. |
-| Acceso a datos | Spring Data JPA | Facilita la comunicación entre las entidades del sistema y la base de datos. |
-| Seguridad | Spring Security y BCrypt | Permite gestionar la autenticación, los permisos y el almacenamiento seguro de contraseñas. |
-| Gestión de dependencias | Maven | Facilita la administración de las dependencias y la compilación del proyecto. |
-| Control de versiones | Git | Permite registrar y controlar los cambios realizados durante el desarrollo. |
-| Repositorio | GitHub | Facilita el almacenamiento del proyecto y el trabajo colaborativo entre los integrantes. |
-| Publicación | GitHub Pages | Permite publicar la documentación y los prototipos estáticos del proyecto. |
-| Modelado de diagramas | Draw.io | Permite elaborar los diagramas UML y los modelos técnicos del sistema. |
-| Diseño de interfaces | Figma | Permite diseñar prototipos de alta fidelidad de las interfaces. |
-| Herramientas de pruebas | JUnit y Mockito | Permite verificar el funcionamiento de las clases y las reglas del negocio. |
+| Lenguaje de programación | Java 21 LTS | Permite desarrollar aplicaciones orientadas a objetos y mantener la coherencia con el modelado UML. |
+| Framework backend | Spring Boot 3.5.x | Facilita el desarrollo de aplicaciones web y la implementación de una arquitectura en capas. |
+| Framework de presentación | Spring MVC 6.2.x | Permite organizar la comunicación entre las vistas, los controladores y el modelo. |
+| Base de datos | MySQL 8.4 LTS | Permite almacenar información relacional y garantizar la integridad mediante restricciones y transacciones. |
+| Persistencia | Spring Data JPA 3.5.x | Facilita las operaciones de acceso a datos mediante repositorios. |
+| Mapeo objeto-relacional | Hibernate 6.6.x | Permite relacionar las entidades Java con las tablas de la base de datos. |
+| Seguridad | Spring Security 6.5.x | Permite gestionar la autenticación, las sesiones y los permisos según roles. |
+| Protección de contraseñas | BCrypt | Permite almacenar contraseñas mediante un hash seguro con sal. |
+| Frontend | HTML Living Standard, CSS y JavaScript ES2022 | Permite desarrollar interfaces web accesibles desde navegadores. |
+| Motor de plantillas | Thymeleaf 3.1.x | Facilita la integración de las interfaces HTML con Spring Boot. |
+| Validación | Jakarta Validation 3.0 | Permite validar los datos recibidos mediante formularios y solicitudes. |
+| Servidor web | Apache Tomcat 10.1.x | Permite ejecutar la aplicación web mediante el servidor integrado de Spring Boot. |
+| Gestión de dependencias | Maven 3.9.x | Facilita la administración de dependencias y la compilación del proyecto. |
+| Control de versiones | Git 2.x | Permite registrar y controlar los cambios realizados durante el desarrollo. |
+| Repositorio | GitHub, servicio web | Facilita el trabajo colaborativo y el almacenamiento de los archivos del proyecto. |
+| Publicación | GitHub Pages, servicio web | Permite publicar la documentación y el prototipo estático de las entregas. |
+| Modelado | UML 2.5.1 y Draw.io, servicio web | Permite elaborar los diagramas técnicos del sistema. |
+| Prototipado | HTML, CSS y JavaScript ES2022 | Permite crear un prototipo navegable de alta fidelidad compatible con GitHub Pages. |
+| Pruebas unitarias | JUnit 5.x y Mockito 5.x | Permite verificar las clases, métodos y reglas del negocio. |
+| Pruebas de integración | Spring Boot Test 3.5.x | Permite comprobar la interacción entre los componentes del sistema. |
+
+*Justificación respecto a la selección preliminar:*
+
+Se mantienen las tecnologías principales seleccionadas durante la etapa de Conceptualización: Java, Spring Boot, MySQL, GitHub, GitHub Pages y Draw.io.
+
+Durante la etapa de Diseño se establecen las versiones tecnológicas objetivo y se incorporan herramientas complementarias para la persistencia, seguridad, validación, gestión de dependencias y ejecución de pruebas.
+
+El prototipo HTML sustituye a Figma como herramienta de presentación de las interfaces, debido a que permite integrar la navegación directamente en GitHub Pages y constituye una alternativa válida para la entrega.
+
+Las versiones específicas de parche de las dependencias serán establecidas mediante Maven durante la implementación. Los servicios web gestionados no poseen una versión local fija.
+
+La selección tecnológica mantiene el alcance original del proyecto, centrado en el control de inventario, sin incorporar módulos de ventas, facturación electrónica, pagos, contabilidad ni integración con proveedores.
 
 ---
 
