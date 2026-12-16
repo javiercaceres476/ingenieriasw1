@@ -9,25 +9,105 @@ layout: default
 
 > *Cómo se construirá el sistema: arquitectura y detalle técnico.*
 
----
+
 
 ## 1. Arquitectura del sistema
 
-**Estilo arquitectónico elegido:** [ej. Arquitectura en capas / Cliente-servidor / Microservicios]
+*Estilo arquitectónico elegido:* Arquitectura monolítica en capas, con comunicación cliente-servidor y patrón MVC.
 
-**Diagrama de arquitectura:**
+*Diagrama de arquitectura:*
 
-`[Insertar imagen: diagramas/arquitectura.png]`
+![Diagrama de arquitectura](Diagrama/arquitectura.png)
 
-**Justificación:** [por qué se eligió este estilo para este proyecto]
+El sistema StockMini estará organizado mediante los siguientes componentes:
+
+| Capa o componente | Responsabilidad |
+|---|---|
+| Presentación | Proporcionar una interfaz web que permita consultar productos, registrar movimientos y visualizar alertas de inventario. |
+| Seguridad | Gestionar la autenticación de usuarios y verificar los permisos correspondientes a cada rol. |
+| Controladores | Recibir las solicitudes del usuario, validar los datos recibidos y comunicarse con los servicios. |
+| Lógica de negocio | Aplicar las reglas del inventario, validar las operaciones y controlar las existencias. |
+| Persistencia | Consultar, almacenar y actualizar la información mediante Spring Data JPA. |
+| Base de datos | Almacenar los productos, categorías, movimientos, usuarios y roles mediante MySQL. |
+
+*Justificación:*
+
+Se eligió una arquitectura cliente-servidor organizada en capas debido a que permite separar las responsabilidades de los componentes del sistema, facilitando su desarrollo, mantenimiento y futura ampliación.
+
+Esta arquitectura resulta adecuada para el Minisúper La Candelaria, considerando que se trata de un negocio pequeño con recursos tecnológicos limitados y que actualmente realiza el control de inventario de manera manual.
+
+La aplicación podrá ejecutarse inicialmente en un único equipo, evitando los costos y la complejidad de una arquitectura distribuida o de microservicios.
+
+La elección arquitectónica responde a los requisitos no funcionales establecidos durante el Análisis:
+
+| Requisito no funcional | Decisión de diseño |
+|---|---|
+| RNF-01 — Rendimiento | Utilización de índices, consultas optimizadas y almacenamiento del stock actual para responder en menos de dos segundos con hasta 5.000 productos. |
+| RNF-02 — Seguridad | Autenticación mediante Spring Security, almacenamiento de contraseñas con BCrypt y autorización según roles. |
+| RNF-03 — Usabilidad | Formularios sencillos que permitan registrar movimientos en un máximo de tres pasos. |
+| RNF-04 — Compatibilidad | Acceso mediante navegadores web, sin instalar aplicaciones adicionales. |
+| RNF-05 — Integridad | Utilización de transacciones y bloqueo de registros durante la actualización del stock. |
+| RNF-06 — Disponibilidad | Realización periódica de copias de seguridad de la base de datos. |
+| RNF-07 — Infraestructura | Posibilidad de ejecutar la aplicación y la base de datos en un mismo equipo. |
+| RNF-08 — Mantenibilidad | Separación de responsabilidades mediante controladores, servicios y repositorios. |
+
 
 ---
 
 ## 2. Diagrama de clases de diseño
 
-`[Insertar imagen: diagramas/clases-diseno.png]`
+![Diagrama de clases de diseño](Diagrama/clases-diseno.png)
 
-[Breve descripción de las clases principales, sus responsabilidades y relaciones. Indicar patrones de diseño aplicados dentro de este modelo, si corresponde.]
+El diagrama de clases de diseño representa la estructura interna del sistema StockMini, incluyendo las clases principales, sus atributos, métodos, tipos de datos, visibilidad y relaciones.
+
+El diseño se basa en el modelo de dominio establecido durante la etapa de Análisis.
+
+### Clases principales
+
+| Clase | Responsabilidad |
+|---|---|
+| Producto | Representar los artículos registrados, almacenar sus características y controlar las existencias disponibles. |
+| Categoria | Clasificar y organizar los productos del inventario. |
+| Movimiento | Representar las entradas y salidas de productos, incluyendo cantidad, fecha, motivo y usuario responsable. |
+| Usuario | Representar a las personas autorizadas para acceder al sistema. |
+| Rol | Definir los permisos correspondientes al Administrador y al Encargado. |
+
+### Clases técnicas de aplicación
+
+![Diagrama de clases de aplicación](Diagrama/clases-aplicacion.png)
+
+| Clase | Responsabilidad |
+|---|---|
+| AuthController | Gestionar las solicitudes relacionadas con el inicio de sesión. |
+| ProductoController | Recibir las solicitudes de registro, modificación, búsqueda y desactivación de productos. |
+| MovimientoController | Recibir las solicitudes de registro y consulta de entradas y salidas. |
+| InventarioController | Gestionar las consultas del inventario y los productos con bajo stock. |
+| UsuarioController | Recibir las solicitudes relacionadas con la gestión de usuarios. |
+| AuthService | Consultar los datos del usuario necesarios para la autenticación. |
+| ProductoService | Aplicar las validaciones y operaciones relacionadas con los productos. |
+| MovimientoService | Validar y registrar los movimientos, garantizando la actualización correcta del stock. |
+| InventarioService | Consultar las existencias e identificar los productos con bajo stock. |
+| UsuarioService | Gestionar los usuarios, sus estados y roles. |
+| ProductoRepository | Realizar operaciones de persistencia y consulta de productos. |
+| MovimientoRepository | Almacenar y consultar los movimientos del inventario. |
+| UsuarioRepository | Consultar y almacenar los usuarios del sistema. |
+| CategoriaRepository | Consultar las categorías disponibles. |
+| RolRepository | Consultar los roles y permisos asignados. |
+
+### Relaciones principales
+
+| Clases relacionadas | Multiplicidad | Descripción |
+|---|---|---|
+| Categoria — Producto | 1 a 0..* | Una categoría puede contener varios productos y cada producto pertenece a una categoría. |
+| Producto — Movimiento | 1 a 0..* | Un producto puede tener varios movimientos de inventario. |
+| Usuario — Movimiento | 1 a 0..* | Un usuario puede registrar varios movimientos. |
+| Rol — Usuario | 1 a 0..* | Un rol puede estar asignado a varios usuarios. |
+
+Los controladores dependerán de los servicios, mientras que los servicios utilizarán los repositorios para acceder a la información almacenada.
+
+Las entradas y salidas se representarán mediante la clase Movimiento y su atributo tipo, manteniendo el comportamiento establecido en el modelo de dominio del Análisis.
+
+Se aplicarán los patrones MVC, Repository y Service Layer, además de la inyección de dependencias, para reducir el acoplamiento entre las clases y facilitar el mantenimiento del sistema.
 
 ---
 
