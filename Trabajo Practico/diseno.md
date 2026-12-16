@@ -113,33 +113,172 @@ Se aplicarán los patrones MVC, Repository y Service Layer, además de la inyecc
 
 ## 3. Diseño de base de datos
 
-**Modelo entidad-relación / diagrama físico:**
+*Modelo entidad-relación / diagrama físico:*
 
-`[Insertar imagen: diagramas/modelo-er.png]`
+![Modelo entidad-relación](Diagrama/modelo-er.png)
 
-**Diccionario de datos (tablas principales):**
+La base de datos será desarrollada utilizando MySQL y estará compuesta por cinco tablas principales: categorias, roles, productos, usuarios y movimientos.
 
-### Tabla: [nombre_tabla]
+*Nombre de la base de datos:* stockmini.
+
+*Diccionario de datos (tablas principales):*
+
+### Tabla: categorias
 
 | Campo | Tipo | Restricciones | Descripción |
 |---|---|---|---|
-| id | [tipo] | PK | [descripción] |
-| [campo2] | [tipo] | [ej. NOT NULL] | [descripción] |
-| [campo3] | [tipo] | [ej. FK → otra_tabla] | [descripción] |
+| id | BIGINT | PK, AUTO_INCREMENT | Identificador único de la categoría. |
+| nombre | VARCHAR(80) | NOT NULL, UNIQUE | Nombre de la categoría. |
 
-*(Repetir para cada tabla principal.)*
+### Tabla: roles
 
-**Nivel de normalización alcanzado:** [ej. 3FN — breve justificación]
+| Campo | Tipo | Restricciones | Descripción |
+|---|---|---|---|
+| id | BIGINT | PK, AUTO_INCREMENT | Identificador único del rol. |
+| nombre | VARCHAR(20) | NOT NULL, UNIQUE | Nombre del rol: ADMINISTRADOR o ENCARGADO. |
 
+### Tabla: productos
+
+| Campo | Tipo | Restricciones | Descripción |
+|---|---|---|---|
+| id | BIGINT | PK, AUTO_INCREMENT | Identificador único del producto. |
+| codigo | VARCHAR(50) | NOT NULL, UNIQUE | Código único del producto. |
+| nombre | VARCHAR(150) | NOT NULL | Nombre del producto. |
+| categoria_id | BIGINT | FK → categorias.id, NOT NULL | Categoría a la que pertenece el producto. |
+| unidad_medida | VARCHAR(30) | NOT NULL | Unidad de medida del producto. |
+| stock_actual | DECIMAL(12,3) | NOT NULL, CHECK >= 0 | Cantidad disponible en el inventario. |
+| stock_minimo | DECIMAL(12,3) | NOT NULL, CHECK >= 0 | Cantidad mínima establecida. |
+| activo | BOOLEAN | NOT NULL, DEFAULT TRUE | Estado del producto. |
+
+### Tabla: usuarios
+
+| Campo | Tipo | Restricciones | Descripción |
+|---|---|---|---|
+| id | BIGINT | PK, AUTO_INCREMENT | Identificador único del usuario. |
+| nombre | VARCHAR(100) | NOT NULL | Nombre completo del usuario. |
+| nombre_usuario | VARCHAR(50) | NOT NULL, UNIQUE | Nombre utilizado para iniciar sesión. |
+| password_hash | VARCHAR(255) | NOT NULL | Hash seguro de la contraseña. |
+| rol_id | BIGINT | FK → roles.id, NOT NULL | Rol asignado al usuario. |
+| activo | BOOLEAN | NOT NULL, DEFAULT TRUE | Estado de la cuenta. |
+
+### Tabla: movimientos
+
+| Campo | Tipo | Restricciones | Descripción |
+|---|---|---|---|
+| id | BIGINT | PK, AUTO_INCREMENT | Identificador único del movimiento. |
+| producto_id | BIGINT | FK → productos.id, NOT NULL | Producto afectado por el movimiento. |
+| usuario_id | BIGINT | FK → usuarios.id, NOT NULL | Usuario responsable del movimiento. |
+| tipo | ENUM('ENTRADA','SALIDA') | NOT NULL | Tipo de movimiento realizado. |
+| cantidad | DECIMAL(12,3) | NOT NULL, CHECK > 0 | Cantidad ingresada o retirada. |
+| fecha | DATETIME | NOT NULL | Fecha y hora del movimiento. |
+| motivo | ENUM('VENTA','MERMA_VENCIMIENTO','AJUSTE') | Obligatorio para salidas; NULL para entradas | Motivo de la salida del producto. |
+| observacion | VARCHAR(255) | NULL | Información adicional del movimiento. |
+
+### Relaciones entre tablas
+
+| Tabla principal | Tabla relacionada | Cardinalidad |
+|---|---|---|
+| categorias | productos | 1:N |
+| roles | usuarios | 1:N |
+| productos | movimientos | 1:N |
+| usuarios | movimientos | 1:N |
+
+*Nivel de normalización alcanzado:* Tercera Forma Normal (3FN).
+
+La base de datos cumple con los principios de normalización debido a que:
+
+- Primera Forma Normal (1FN): los campos contienen valores individuales y no existen grupos repetitivos.
+- Segunda Forma Normal (2FN): los atributos dependen completamente de la clave primaria correspondiente.
+- Tercera Forma Normal (3FN): se eliminan las dependencias transitivas entre atributos no clave, almacenando las categorías y los roles en tablas independientes.
+
+El stock actual se almacenará como un saldo calculado y mantenido por el sistema para optimizar las consultas del inventario. Esta redundancia controlada se justifica por el requisito de rendimiento RNF-01.
+
+El registro de movimientos y la actualización del stock se realizarán dentro de una misma transacción para garantizar la consistencia de la información.
+
+Los productos y usuarios serán desactivados de manera lógica, evitando la eliminación de registros relacionados con el historial del inventario
 ---
 
 ## 4. Diagramas de secuencia de diseño
 
-**[Nombre del flujo] — versión técnica:**
+Los diagramas de secuencia representan la interacción entre los usuarios, la interfaz web, los controladores, los servicios, los repositorios y la base de datos.
 
-`[Insertar imagen: diagramas/secuencia-diseno-flujo1.png]`
+### Iniciar sesión (CU-01) — versión técnica
 
-[Detalle de clases, componentes y mensajes intercambiados.]
+![Diagrama de secuencia de inicio de sesión](Diagrama/secuencia-diseno-login.png)
+
+1. El usuario ingresa su nombre de usuario y contraseña.
+2. La interfaz envía las credenciales al componente de autenticación.
+3. Spring Security solicita a AuthService los datos del usuario.
+4. AuthService consulta a UsuarioRepository.
+5. UsuarioRepository recupera la información almacenada en MySQL.
+6. Spring Security verifica la contraseña mediante BCrypt y comprueba que la cuenta esté activa.
+7. El sistema establece una sesión autenticada y habilita las funcionalidades correspondientes al rol.
+
+*Flujo alternativo:* si las credenciales son incorrectas o el usuario está desactivado, el sistema deniega el acceso y muestra un mensaje de error.
+
+### Registrar producto (CU-02) — versión técnica
+
+![Diagrama de secuencia de registrar producto](Diagrama/secuencia-diseno-producto.png)
+
+1. El Administrador completa el formulario de registro.
+2. La interfaz envía los datos a ProductoController.
+3. ProductoController solicita a ProductoService registrar el producto.
+4. ProductoService valida los campos y verifica que el código sea único mediante ProductoRepository.
+5. El servicio verifica la categoría seleccionada.
+6. ProductoRepository almacena el nuevo producto en MySQL.
+7. Si el stock inicial es mayor que cero, se registra una entrada inicial dentro de la misma transacción.
+8. El sistema muestra un mensaje de confirmación.
+
+*Flujo alternativo:* si el código ya existe o los datos ingresados son incorrectos, el sistema rechaza el registro sin guardar información inválida.
+
+### Registrar entrada (CU-06) — versión técnica
+
+![Diagrama de secuencia de registrar entrada](Diagrama/secuencia-diseno-entrada.png)
+
+1. El usuario selecciona el producto e ingresa la cantidad recibida.
+2. MovimientoController recibe la solicitud.
+3. MovimientoController llama al método registrarEntrada() de MovimientoService.
+4. MovimientoService consulta el producto mediante ProductoRepository y bloquea temporalmente su registro.
+5. El servicio verifica que el producto esté activo y que la cantidad sea mayor que cero.
+6. Se suma la cantidad ingresada al stock actual.
+7. MovimientoRepository almacena el movimiento de entrada.
+8. ProductoRepository actualiza el stock.
+9. MySQL confirma ambas operaciones dentro de una misma transacción.
+10. El sistema muestra el stock actualizado.
+
+*Flujo alternativo:* si el producto está desactivado, la cantidad es inválida o se produce un error de persistencia, el sistema rechaza la operación y revierte los cambios.
+
+### Registrar salida (CU-07) — versión técnica
+
+![Diagrama de secuencia de registrar salida](Diagrama/secuencia-diseno-salida.png)
+
+1. El usuario selecciona el producto, ingresa la cantidad y selecciona el motivo de salida.
+2. MovimientoController recibe los datos.
+3. MovimientoController llama al método registrarSalida() de MovimientoService.
+4. MovimientoService consulta y bloquea temporalmente el producto mediante ProductoRepository.
+5. El servicio verifica que el producto esté activo, que la cantidad sea mayor que cero y que exista un motivo de salida.
+6. Se comprueba que el stock disponible sea suficiente.
+7. MovimientoService calcula el nuevo stock.
+8. MovimientoRepository registra la salida y ProductoRepository actualiza las existencias.
+9. MySQL confirma ambas operaciones dentro de una misma transacción.
+10. El sistema muestra una confirmación y el stock actualizado.
+11. Si el stock resultante es inferior al mínimo, se muestra una alerta de bajo stock.
+
+*Flujo alternativo:* si la cantidad solicitada supera el stock disponible, el sistema rechaza la operación y muestra un mensaje de error sin modificar el inventario.
+
+### Consultar productos con bajo stock (CU-08) — versión técnica
+
+![Diagrama de secuencia de consultar bajo stock](Diagrama/secuencia-diseno-bajo-stock.png)
+
+1. El usuario selecciona la opción Bajo stock.
+2. InventarioController recibe la solicitud.
+3. InventarioController solicita a InventarioService consultar los productos con bajo stock.
+4. InventarioService utiliza ProductoRepository para consultar los productos activos cuyas existencias sean inferiores al mínimo establecido.
+5. MySQL devuelve los resultados.
+6. El servicio calcula la cantidad faltante de cada producto.
+7. La interfaz muestra el listado de productos que necesitan reposición.
+
+*Flujo alternativo:* si no existen productos con stock inferior al mínimo, el sistema muestra un mensaje indicando que no hay productos pendientes de reposición
 
 ---
 
