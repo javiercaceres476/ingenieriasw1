@@ -1,8 +1,9 @@
 <!DOCTYPE html>
+
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Sistema de Control de Inventario | Trabajo Práctico</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -109,7 +110,6 @@ nav a.activo{text-decoration:underline}
 </nav>
 </div>
 </header>
-
 <div class="vista activa" id="v-inicio">
 <div class="hero"><span class="tag">TRABAJO PRÁCTICO INTEGRADOR</span><h1>Sistema de Control de Inventario para un Minisúper</h1><p>Análisis y diseño de un sistema de software para un negocio real. Elige una entrega para comenzar.</p></div>
 <main>
@@ -137,7 +137,7 @@ nav a.activo{text-decoration:underline}
 <section id="presentacion">
 <span class="numero">01</span>
 <h2>Presentación del proyecto</h2>
-<div class="destacado"><strong>Nombre del sistema:</strong><br>Sistema de Control de Inventario para un Minisúper</div>
+<div class="destacado"><strong>Nombre del sistema:</strong><br/>Sistema de Control de Inventario para un Minisúper</div>
 <h3>Integrantes del grupo</h3>
 <div class="integrantes">
 <div class="integrante"><div class="inicial">JC</div><h3>Javier Caceres</h3><p>Análisis de requisitos y documentación.</p></div>
@@ -265,7 +265,7 @@ nav a.activo{text-decoration:underline}
 <div class="herramientas"><span>GitHub</span><span>GitHub Pages</span><span>Draw.io</span></div>
 <div class="cliente"><p><strong>GitHub:</strong> Para almacenar y gestionar el proyecto.</p><p><strong>GitHub Pages:</strong> Para publicar las entregas del trabajo.</p><p><strong>Draw.io:</strong> Para elaborar los diagramas del sistema.</p></div>
 </section>
-<div class="pager"><a class="btn-nav " href="#inicio">⌂ Volver al inicio</a><a class="btn-nav sig" href="#analisis">Siguiente: Análisis →</a></div>
+<div class="pager"><a class="btn-nav" href="#inicio">⌂ Volver al inicio</a><a class="btn-nav sig" href="#analisis">Siguiente: Análisis →</a></div>
 </main>
 </div>
 <div class="vista" id="v-analisis">
@@ -311,7 +311,7 @@ nav a.activo{text-decoration:underline}
 <div class="caja"><h3>Encargado de atención</h3><p>El personal del local. Registra movimientos y consulta existencias.</p></div>
 </div>
 <h3>2.1 Diagrama de casos de uso</h3>
-<img class="diagrama" data-img="casos-de-uso" src="Diagrama/casos-de-uso.png" alt="Diagrama de casos de uso">
+<img alt="Diagrama de casos de uso" class="diagrama" data-img="casos-de-uso" src="Diagrama/casos-de-uso.png"/>
 <table><thead><tr><th>Caso de uso</th><th>Administrador</th><th>Encargado</th></tr></thead><tbody>
 <tr><td>CU-01 Iniciar sesión</td><td class="c">✔</td><td class="c">✔</td></tr>
 <tr><td>CU-02 Registrar producto</td><td class="c">✔</td><td></td></tr>
@@ -369,27 +369,27 @@ nav a.activo{text-decoration:underline}
 <div class="destacado">Los demás casos de uso (CU-03, CU-04, CU-05, CU-09, CU-10 y CU-11) siguen la misma estructura y se detallarán si la cátedra lo requiere.</div>
 </section>
 <section id="dominio"><span class="numero">03</span><h2>Modelo de dominio</h2>
-<img class="diagrama" data-img="modelo-dominio" src="Diagrama/modelo-dominio.png" alt="Diagrama de clases conceptual" style="max-width:480px">
+<img alt="Diagrama de clases conceptual" class="diagrama" data-img="modelo-dominio" src="Diagrama/modelo-dominio.png" style="max-width:480px"/>
 <p>El <strong>Producto</strong> es el centro del dominio: tiene una cantidad disponible (stock) y un stock mínimo. Cada cambio en esa cantidad se origina en un <strong>Movimiento</strong>, que puede ser una <strong>Entrada</strong> (reposición) o una <strong>Salida</strong> (con su motivo). Cada movimiento lo registra un <strong>Usuario</strong>, cuyo <strong>Rol</strong> define qué puede hacer. Los productos se agrupan en <strong>Categorías</strong>. Los términos coinciden con el glosario de la Conceptualización.</p>
 </section>
 <section id="comportamiento"><span class="numero">04</span><h2>Diagramas de comportamiento</h2>
 <h3>Diagrama de secuencia: registrar salida (CU-07)</h3>
-<img class="diagrama" data-img="secuencia-registrar-salida" src="Diagrama/secuencia-registrar-salida.png" alt="Diagrama de secuencia de registrar salida" style="max-width:640px">
+<img alt="Diagrama de secuencia de registrar salida" class="diagrama" data-img="secuencia-registrar-salida" src="Diagrama/secuencia-registrar-salida.png" style="max-width:640px"/>
 <p>El sistema valida la cantidad contra el stock antes de guardar, y el movimiento y la actualización del stock se guardan juntos. Si el stock queda por debajo del mínimo, se muestra una alerta.</p>
 </section>
 <section id="mockups"><span class="numero">05</span><h2>Prototipo de interfaz (mockups)</h2>
 <div class="destacado">Prototipos de las pantallas principales del sistema (nombre provisional: StockMini). Los de alta fidelidad en Figma se presentarán en la Entrega 3.</div>
 <h3>Pantalla: inicio de sesión (CU-01)</h3>
-<img class="diagrama" data-img="mockup-login" src="Diagrama/mockup-login.png" alt="Mockup de inicio de sesión" style="max-width:100%">
+<img alt="Mockup de inicio de sesión" class="diagrama" data-img="mockup-login" src="Diagrama/mockup-login.png" style="max-width:100%"/>
 <p>El usuario ingresa su nombre de usuario y contraseña; el sistema muestra el menú según su rol.</p>
 <h3>Pantalla: inventario actual (CU-05 y CU-09)</h3>
-<img class="diagrama" data-img="mockup-inventario" src="Diagrama/mockup-inventario.png" alt="Mockup del inventario actual">
+<img alt="Mockup del inventario actual" class="diagrama" data-img="mockup-inventario" src="Diagrama/mockup-inventario.png"/>
 <p>Permite buscar productos y ver de un vistazo su stock, su mínimo y su estado; los productos con bajo stock se resaltan. Desde aquí se accede a registrar entradas y salidas.</p>
 <h3>Pantalla: registrar salida (CU-07)</h3>
-<img class="diagrama" data-img="mockup-registrar-salida" src="Diagrama/mockup-registrar-salida.png" alt="Mockup de registrar salida" style="max-width:100%">
+<img alt="Mockup de registrar salida" class="diagrama" data-img="mockup-registrar-salida" src="Diagrama/mockup-registrar-salida.png" style="max-width:100%"/>
 <p>Registra una salida en pocos pasos y muestra el stock actual y el mínimo para evitar errores. El motivo es obligatorio.</p>
 <h3>Pantalla: productos con bajo stock (CU-08)</h3>
-<img class="diagrama" data-img="mockup-bajo-stock" src="Diagrama/mockup-bajo-stock.png" alt="Mockup de productos con bajo stock" style="max-width:100%">
+<img alt="Mockup de productos con bajo stock" class="diagrama" data-img="mockup-bajo-stock" src="Diagrama/mockup-bajo-stock.png" style="max-width:100%"/>
 <p>Muestra qué productos hay que reponer y cuánto falta para llegar al mínimo, y permite pasar directamente a registrar una entrada.</p>
 </section>
 <section id="reglas"><span class="numero">06</span><h2>Reglas del negocio</h2>
@@ -420,7 +420,7 @@ nav a.activo{text-decoration:underline}
 <tr><td><strong>RF-11</strong></td><td>CU-01</td><td>RN-09, RN-10</td></tr>
 <tr><td><strong>RF-12</strong></td><td>CU-11</td><td>RN-09</td></tr>
 </tbody></table></section>
-<div class="pager"><a class="btn-nav " href="#conceptualizacion">← Anterior: Conceptualización</a><a class="btn-nav sig" href="#diseno">Siguiente: Diseño →</a></div>
+<div class="pager"><a class="btn-nav" href="#conceptualizacion">← Anterior: Conceptualización</a><a class="btn-nav sig" href="#diseno">Siguiente: Diseño →</a></div>
 </main>
 </div>
 <div class="vista" id="v-diseno">
@@ -432,7 +432,7 @@ nav a.activo{text-decoration:underline}
 <section id="arquitectura"><span class="numero">01</span><h2>Arquitectura del sistema</h2>
 <p><strong>Estilo arquitectónico elegido:</strong> arquitectura monolítica en capas, con comunicación cliente-servidor y patrón MVC en la presentación.</p>
 <p><strong>Diagrama de arquitectura:</strong></p>
-<p><a href="Diagrama/arquitectura.png" target="_blank" rel="noopener" title="Abrir diagrama en tamaño completo"><img src="Diagrama/arquitectura.png" alt="Arquitectura lógica de StockMini" class="diagrama" loading="lazy"></a></p>
+<p><a href="Diagrama/arquitectura.png" rel="noopener" target="_blank" title="Abrir diagrama en tamaño completo"><img alt="Arquitectura lógica de StockMini" class="diagrama" loading="lazy" src="Diagrama/arquitectura.png"/></a></p>
 <div class="diseno-tabla"><table>
 <thead>
 <tr class="header">
@@ -516,10 +516,9 @@ nav a.activo{text-decoration:underline}
 </tbody>
 </table>
 </div><p>La autorización se aplica en el servidor, no solo ocultando botones de la interfaz. Al cambiar el rol o desactivar una cuenta, sus sesiones existentes se invalidan para que no conserve permisos anteriores. Los clientes del local no acceden al sistema.</p>
-
-</section>
+<h3>Relación con los requisitos no funcionales</h3><div class="diseno-tabla"><table><thead><tr><th>Requisito</th><th>Decisión de diseño</th></tr></thead><tbody><tr><td>RNF-01</td><td>Índices por código, categoría y fecha; saldo almacenado y consultas paginadas para responder en menos de 2 segundos con 5.000 productos.</td></tr><tr><td>RNF-02</td><td>Spring Security y BCrypt; autorización en servidor.</td></tr><tr><td>RNF-03 / RNF-04</td><td>Interfaz web y movimientos en tres pasos.</td></tr><tr><td>RNF-05</td><td>Transacciones InnoDB y bloqueo de producto para evitar stock negativo.</td></tr><tr><td>RNF-06</td><td>Respaldo diario y restauración comprobada.</td></tr><tr><td>RNF-07 / RNF-08</td><td>Monolito en un equipo y separación de responsabilidades para reducir costos y facilitar mantenimiento.</td></tr></tbody></table></div></section>
 <section id="clases"><span class="numero">02</span><h2>Diagrama de clases de diseño</h2>
-<p><a href="Diagrama/clases-diseno.png" target="_blank" rel="noopener" title="Abrir diagrama en tamaño completo"><img src="Diagrama/clases-diseno.png" alt="Clases de entidades" class="diagrama" loading="lazy"></a></p>
+<p><a href="Diagrama/clases-diseno.png" rel="noopener" target="_blank" title="Abrir diagrama en tamaño completo"><img alt="Clases de entidades" class="diagrama" loading="lazy" src="Diagrama/clases-diseno.png"/></a></p>
 <p>El modelo conceptual de la Entrega 2 se transforma en clases con atributos, tipos, métodos y relaciones. Para simplificar la persistencia, Entrada y Salida se representan mediante una única clase Movimiento con el atributo tipo (ENTRADA o SALIDA), y el motivo es obligatorio únicamente para la salida. Se mantiene el comportamiento del análisis.</p>
 <div class="diseno-tabla"><table>
 <thead>
@@ -553,14 +552,13 @@ nav a.activo{text-decoration:underline}
 </table>
 </div><p><strong>Relaciones:</strong> una categoría agrupa cero o muchos productos; cada producto tiene una categoría. Un producto puede tener muchos movimientos, pero cada movimiento corresponde a un solo producto. Un usuario registra cero o muchos movimientos, y cada movimiento tiene un usuario. Cada usuario tiene un rol y un rol puede pertenecer a varios usuarios.</p>
 <h3 id="clases-de-aplicación">Clases de aplicación</h3>
-<p><a href="Diagrama/clases-aplicacion.png" target="_blank" rel="noopener" title="Abrir diagrama en tamaño completo"><img src="Diagrama/clases-aplicacion.png" alt="Controladores, servicios y repositorios" class="diagrama" loading="lazy"></a></p>
+<p><a href="Diagrama/clases-aplicacion.png" rel="noopener" target="_blank" title="Abrir diagrama en tamaño completo"><img alt="Controladores, servicios y repositorios" class="diagrama" loading="lazy" src="Diagrama/clases-aplicacion.png"/></a></p>
 <p>Los controladores reciben datos mediante DTO (objetos de transferencia de datos). Los servicios aplican reglas y coordinan el acceso a los repositorios. ProductoService también consulta categorías y usa MovimientoService para registrar el stock inicial; UsuarioService accede a los roles. Los repositorios de Categoría y Rol son auxiliares y no se muestran en el diagrama de dependencias principales para mantener su legibilidad.</p>
 <p><strong>Decisiones de diseño:</strong> Producto conserva stockActual para responder rápidamente las consultas. El stock no se modifica directamente desde el formulario de edición. La cantidad inicial, cuando es mayor que cero, se registra como entrada inicial en la misma transacción de creación. El stock mínimo no se confunde con el stock actual. La condición de bajo stock se calcula, no se almacena en otra columna.</p>
-
 </section>
 <section id="basedatos"><span class="numero">03</span><h2>Diseño de base de datos</h2>
 <p><strong>Modelo entidad-relación / diagrama físico:</strong></p>
-<p><a href="Diagrama/modelo-er.png" target="_blank" rel="noopener" title="Abrir diagrama en tamaño completo"><img src="Diagrama/modelo-er.png" alt="Modelo físico del inventario" class="diagrama" loading="lazy"></a></p>
+<p><a href="Diagrama/modelo-er.png" rel="noopener" target="_blank" title="Abrir diagrama en tamaño completo"><img alt="Modelo físico del inventario" class="diagrama" loading="lazy" src="Diagrama/modelo-er.png"/></a></p>
 <p>Se propone una base de datos relacional MySQL llamada stockmini con cinco tablas. PK significa clave primaria; FK, clave foránea; UQ, valor único; y NN, no admite valores nulos. Se usan DECIMAL para evitar errores de redondeo y permitir cantidades por peso o volumen.</p>
 <h3 id="diccionario-de-datos">Diccionario de datos</h3>
 <h3 id="tabla-categorias">Tabla: categorias</h3>
@@ -790,18 +788,17 @@ nav a.activo{text-decoration:underline}
 <li>Las categorías y los dos roles se cargan como datos iniciales; su administración independiente queda fuera del alcance de la primera versión.</li>
 </ul>
 <p><a href="Diagrama/esquema_stockmini.sql">Consultar el esquema SQL propuesto</a>.</p>
-
 </section>
 <section id="secuencia"><span class="numero">04</span><h2>Diagramas de secuencia de diseño</h2>
 <p>Los diagramas muestran los mensajes técnicos desde el navegador hasta MySQL. Todos los flujos protegidos requieren una sesión válida.</p>
 <h3 id="cu-07--registrar-salida">CU-07 · Registrar salida</h3>
-<p><a href="Diagrama/secuencia-diseno-salida.png" target="_blank" rel="noopener" title="Abrir diagrama en tamaño completo"><img src="Diagrama/secuencia-diseno-salida.png" alt="Secuencia técnica de registro de salida" class="diagrama" loading="lazy"></a></p>
+<p><a href="Diagrama/secuencia-diseno-salida.png" rel="noopener" target="_blank" title="Abrir diagrama en tamaño completo"><img alt="Secuencia técnica de registro de salida" class="diagrama" loading="lazy" src="Diagrama/secuencia-diseno-salida.png"/></a></p>
 <p>MovimientoService bloquea el producto, valida que exista y esté activo, que la cantidad sea positiva, que no supere el stock disponible y que el motivo sea válido. Resta la cantidad, inserta el movimiento y confirma la transacción. Devuelve el nuevo stock y una alerta si queda por debajo del mínimo. Si la cantidad supera las existencias, falta el motivo o falla la persistencia, rechaza la operación sin modificar nada.</p>
-</section>
+<h3>CU-01 · Iniciar sesión</h3><p><a href="Diagrama/secuencia-diseno-login.png" rel="noopener" target="_blank"><img alt="CU-01 · Iniciar sesión" class="diagrama" loading="lazy" src="Diagrama/secuencia-diseno-login.png"/></a></p><p>Spring Security consulta al usuario mediante el servicio y repositorio; verifica BCrypt y estado activo. Si las credenciales son inválidas, deniega el acceso.</p><h3>CU-02 · Registrar producto</h3><p><a href="Diagrama/secuencia-diseno-producto.png" rel="noopener" target="_blank"><img alt="CU-02 · Registrar producto" class="diagrama" loading="lazy" src="Diagrama/secuencia-diseno-producto.png"/></a></p><p>ProductoController delega en ProductoService; se valida el código único y la categoría, se guarda el producto y se registra una entrada inicial si corresponde. Ante duplicidad se rechaza la solicitud.</p><h3>CU-06 · Registrar entrada</h3><p><a href="Diagrama/secuencia-diseno-entrada.png" rel="noopener" target="_blank"><img alt="CU-06 · Registrar entrada" class="diagrama" loading="lazy" src="Diagrama/secuencia-diseno-entrada.png"/></a></p><p>MovimientoController delega en MovimientoService; se bloquea el producto, se valida cantidad positiva y estado activo, se registra la entrada y se actualiza el saldo en una transacción. Ante error se revierte.</p><h3>CU-08 · Consultar bajo stock</h3><p><a href="Diagrama/secuencia-diseno-bajo-stock.png" rel="noopener" target="_blank"><img alt="CU-08 · Consultar bajo stock" class="diagrama" loading="lazy" src="Diagrama/secuencia-diseno-bajo-stock.png"/></a></p><p>InventarioController solicita al servicio los productos activos con stock inferior al mínimo; el repositorio consulta MySQL y se calcula el faltante. Si no hay resultados se muestra una lista vacía.</p></section>
 <section id="interfaz"><span class="numero">05</span><h2>Diseño de interfaz de usuario</h2>
-<p><strong>Prototipo navegable de alta fidelidad:</strong> <a href="StockMini_Prototipo.html" class="btn-nav sig" target="_blank" rel="noopener">Abrir StockMini — Minisúper La Candelaria</a>.</p>
+<p><strong>Prototipo navegable de alta fidelidad:</strong> <a class="btn-nav sig" href="StockMini_Prototipo.html" rel="noopener" target="_blank">Abrir StockMini — Minisúper La Candelaria</a>.</p>
 <p>El prototipo web utiliza HTML, CSS y JavaScript como alternativa a Figma contemplada en la consigna. Permite explorar los flujos con productos ficticios. No se conecta con MySQL ni implementa la seguridad real del sistema.</p>
-<div class="diseno-preview"><iframe src="StockMini_Prototipo.html" title="Prototipo navegable StockMini" loading="lazy"></iframe></div><p class="diseno-nota">Vista interactiva. Abrir el prototipo en una pestaña independiente para ver todas las pantallas a tamaño completo.</p><div class="diseno-tabla"><table>
+<div class="diseno-preview"><iframe loading="lazy" src="StockMini_Prototipo.html" title="Prototipo navegable StockMini"></iframe></div><p class="diseno-nota">Vista interactiva. Abrir el prototipo en una pestaña independiente para ver todas las pantallas a tamaño completo.</p><div class="diseno-tabla"><table>
 <thead>
 <tr class="header">
 <th>Pantalla</th>
@@ -855,7 +852,6 @@ nav a.activo{text-decoration:underline}
 </div><p><strong>Criterios visuales y de usabilidad:</strong> color violeta como identidad, fondos claros, contraste legible, rojo para bajo stock, verde para estados normales, etiquetas de texto además del color, mensajes de validación visibles y botones con nombres de acción. Diseño adaptable al ancho del navegador. El registro de movimientos se organiza en tres pasos: seleccionar producto, ingresar los datos y confirmar.</p>
 <p><strong>Navegación:</strong> Inicio de sesión → Inventario → Registrar entrada/salida, Bajo stock e Historial; el Administrador accede adicionalmente a Productos y Usuarios. Desde Bajo stock se puede iniciar una entrada para el artículo seleccionado.</p>
 <p><strong>Acceso de demostración:</strong> seleccioná Administrador o Encargado en el inicio de sesión y presioná Ingresar. Las cuentas de demostración son admin y encargado, ambas con contraseña demo123; los cambios se simulan en memoria y se reinician al recargar.</p>
-
 </section>
 <section id="patrones"><span class="numero">06</span><h2>Patrones de diseño aplicados</h2>
 <div class="diseno-tabla"><table>
@@ -895,10 +891,9 @@ nav a.activo{text-decoration:underline}
 </tbody>
 </table>
 </div><p>No se incorporan patrones complejos innecesarios. La cantidad del movimiento y la operación de stock se coordinan mediante una transacción de servicio.</p>
-
 </section>
 <section id="despliegue"><span class="numero">07</span><h2>Diagrama de despliegue</h2>
-<p><a href="Diagrama/despliegue.png" target="_blank" rel="noopener" title="Abrir diagrama en tamaño completo"><img src="Diagrama/despliegue.png" alt="Despliegue inicial en un equipo" class="diagrama" loading="lazy"></a></p>
+<p><a href="Diagrama/despliegue.png" rel="noopener" target="_blank" title="Abrir diagrama en tamaño completo"><img alt="Despliegue inicial en un equipo" class="diagrama" loading="lazy" src="Diagrama/despliegue.png"/></a></p>
 <p>La solución se propone para un solo equipo del minisúper que deberá facilitarse o adquirirse, ya que actualmente el negocio no dispone de computadora destinada al inventario.</p>
 <ul>
 <li><strong>Cliente:</strong> navegador web común en el mismo equipo; accederá inicialmente por una dirección local (127.0.0.1:8080).</li>
@@ -908,8 +903,7 @@ nav a.activo{text-decoration:underline}
 <li><strong>Seguridad de despliegue:</strong> credenciales de base de datos fuera del repositorio, privilegios limitados y acceso físico controlado al equipo. Si en el futuro se habilita el acceso por red, se configurará HTTPS, acceso restringido y medidas de seguridad adicionales.</li>
 </ul>
 <p><strong>GitHub Pages</strong> se utiliza exclusivamente para publicar la documentación y el prototipo estático; no ejecuta Java, Spring Boot ni MySQL. No se publicarán credenciales reales o datos del comercio. Este despliegue es una propuesta de implementación, no una infraestructura ya instalada.</p>
-
-</section>
+<div class="diseno-tabla"><table><thead><tr><th>Nodo</th><th>Artefacto</th><th>Conexión</th></tr></thead><tbody><tr><td>Cliente</td><td>Navegador web</td><td>HTTP local: 127.0.0.1:8080; HTTPS si se habilita red</td></tr><tr><td>Servidor de aplicación</td><td>stockmini.jar con Tomcat integrado</td><td>JDBC sobre TCP/IP local hacia MySQL</td></tr><tr><td>Servidor de datos</td><td>MySQL / esquema stockmini</td><td>TCP 3306 local</td></tr><tr><td>GitHub Pages</td><td>index.html y prototipo estático</td><td>HTTPS; independiente del backend</td></tr></tbody></table></div></section>
 <section id="pruebas"><span class="numero">08</span><h2>Plan de pruebas</h2>
 <div class="diseno-tabla"><table>
 <thead>
@@ -957,7 +951,7 @@ nav a.activo{text-decoration:underline}
 </tr>
 </tbody>
 </table>
-</div></section>
+</div><h3>Casos de prueba y trazabilidad</h3><div class="diseno-tabla"><table><thead><tr><th>ID</th><th>Referencia</th><th>Escenario</th><th>Resultado esperado</th></tr></thead><tbody><tr><td>CP-01</td><td>RF-01 / CU-02</td><td>Alta válida con stock inicial 10</td><td>Producto y entrada inicial guardados</td></tr><tr><td>CP-02</td><td>RN-01</td><td>Código duplicado</td><td>Rechazo sin cambios</td></tr><tr><td>CP-03</td><td>RF-02 / CU-03</td><td>Editar nombre y mínimo</td><td>Datos actualizados; saldo intacto</td></tr><tr><td>CP-04</td><td>RF-03 / RN-06</td><td>Desactivar producto</td><td>Historial conservado; movimientos bloqueados</td></tr><tr><td>CP-05</td><td>RF-04 / CU-05</td><td>Buscar por nombre, código y categoría</td><td>Resultados coincidentes</td></tr><tr><td>CP-06</td><td>RF-05 / RF-07</td><td>Entrada 10 con saldo 20</td><td>Saldo 30 y movimiento registrado</td></tr><tr><td>CP-07</td><td>RF-06 / RF-07</td><td>Salida 5 con saldo 20 y motivo</td><td>Saldo 15 y movimiento registrado</td></tr><tr><td>CP-08</td><td>RN-02 / RN-03 / RN-04</td><td>Cantidad cero, salida excesiva o sin motivo</td><td>Rechazo sin cambios</td></tr><tr><td>CP-09</td><td>RF-08 / RN-05</td><td>Saldo 3, mínimo 10; saldo igual al mínimo</td><td>Faltante 7; igualdad no genera alerta</td></tr><tr><td>CP-10</td><td>RF-09 / CU-09</td><td>Consultar inventario</td><td>Saldos correctos</td></tr><tr><td>CP-11</td><td>RF-10 / RN-07 / RN-08</td><td>Filtrar historial e intentar editar movimiento</td><td>Filtro correcto; registro inmutable con fecha y usuario</td></tr><tr><td>CP-12</td><td>RF-11 / RNF-02</td><td>Credenciales válidas, inválidas y cuenta inactiva</td><td>Acceso solo válido; hash no reversible</td></tr><tr><td>CP-13</td><td>RF-12 / RN-09 / RN-10</td><td>Crear usuario y probar permisos de encargado</td><td>Rol asignado; funciones restringidas denegadas</td></tr><tr><td>CP-14</td><td>RNF-05</td><td>Fallo de persistencia o salidas concurrentes</td><td>Rollback y saldo no negativo</td></tr><tr><td>CP-15</td><td>RNF-01 / RNF-07</td><td>5.000 productos en equipo objetivo</td><td>Respuesta inferior a 2 segundos</td></tr><tr><td>CP-16</td><td>RNF-03 / RNF-04</td><td>Registrar movimiento en navegador</td><td>Máximo tres pasos</td></tr><tr><td>CP-17</td><td>RNF-06</td><td>Restaurar respaldo</td><td>Datos e historial recuperados</td></tr><tr><td>CP-18</td><td>RNF-08</td><td>Modificar una regla de servicio y ejecutar pruebas</td><td>Sin cambios innecesarios en interfaz o repositorio</td></tr></tbody></table></div><p>Herramientas previstas: JUnit, Mockito, Spring Boot Test, Spring Security Test, MySQL de prueba y navegador. Se registrarán resultados y aceptación de la propietaria. Las pruebas son planificadas, no ejecutadas.</p></section>
 <section id="stack"><span class="numero">09</span><h2>Stack tecnológico final</h2>
 <div class="diseno-tabla"><table>
 <thead>
@@ -970,71 +964,69 @@ nav a.activo{text-decoration:underline}
 <tbody>
 <tr class="odd">
 <td>Lenguaje de programación</td>
-<td>Java</td>
+<td>Java 21 LTS</td>
 <td>Programación orientada a objetos y coherencia con el modelado UML.</td>
 </tr>
 <tr class="even">
 <td>Framework backend</td>
-<td>Spring Boot</td>
+<td>Spring Boot 3.5.x</td>
 <td>Configuración de la aplicación y organización modular en capas.</td>
 </tr>
 <tr class="odd">
 <td>Presentación</td>
-<td>Spring MVC + Thymeleaf, HTML, CSS, JavaScript</td>
+<td>Spring MVC 6.2.x + Thymeleaf 3.1.x; HTML Living Standard, CSS y JavaScript ES2022</td>
 <td>Interfaz web simple sin instalar un cliente; no requiere una aplicación móvil.</td>
 </tr>
 <tr class="even">
 <td>Persistencia</td>
-<td>Spring Data JPA / Hibernate</td>
+<td>Spring Data JPA 3.5.x / Hibernate 6.6.x</td>
 <td>Mapeo de entidades y repositorios; facilita las operaciones sobre MySQL.</td>
 </tr>
 <tr class="odd">
 <td>Base de datos</td>
-<td>MySQL (InnoDB)</td>
+<td>MySQL 8.4 LTS (InnoDB)</td>
 <td>Modelo relacional, restricciones, índices y transacciones.</td>
 </tr>
 <tr class="even">
 <td>Seguridad</td>
-<td>Spring Security + BCrypt</td>
+<td>Spring Security 6.5.x + BCrypt</td>
 <td>Gestión de sesiones, autorización por rol y hash de contraseñas con sal.</td>
 </tr>
 <tr class="odd">
 <td>Validación</td>
-<td>Jakarta Bean Validation y reglas en servicios</td>
+<td>Jakarta Validation 3.0</td>
 <td>Valida los datos y refuerza las restricciones del negocio.</td>
 </tr>
 <tr class="even">
 <td>Construcción y dependencias</td>
-<td>Maven</td>
+<td>Maven 3.9.x</td>
 <td>Define dependencias y permite reproducir la construcción del proyecto.</td>
 </tr>
 <tr class="odd">
 <td>Pruebas</td>
-<td>JUnit 5, Mockito y Spring Boot Test</td>
+<td>JUnit 5.x, Mockito 5.x y Spring Boot Test 3.5.x</td>
 <td>Pruebas unitarias y de integración.</td>
 </tr>
 <tr class="even">
 <td>Control de versiones y documentación</td>
-<td>Git, GitHub y GitHub Pages</td>
+<td>Git 2.x, GitHub y GitHub Pages (servicios gestionados)</td>
 <td>Trabajo colaborativo y publicación de las tres entregas.</td>
 </tr>
 <tr class="odd">
 <td>Modelado</td>
-<td>UML; fuentes de diagramas y exportaciones PNG</td>
+<td>UML 2.5.1; Draw.io (servicio web) y PNG</td>
 <td>Representación técnica de arquitectura, clases, base de datos, secuencias y despliegue.</td>
 </tr>
 <tr class="even">
 <td>Prototipado</td>
-<td>HTML, CSS y JavaScript; Figma como herramienta prevista</td>
+<td>HTML, CSS y JavaScript ES2022; Figma (servicio web previsto)</td>
 <td>Prototipo navegable de alta fidelidad compatible con GitHub Pages; alternativa permitida por la plantilla.</td>
 </tr>
 </tbody>
 </table>
 </div><p>La primera versión se mantiene dentro del alcance acordado: control de inventario, usuarios y movimientos. No se añade facturación, gestión de ventas, pagos, contabilidad ni integración con proveedores. La salida por motivo venta solo registra la disminución de existencias.</p>
-
-</section>
+<p><strong>Respecto a Conceptualización:</strong> se mantienen Java, Spring Boot, MySQL, GitHub, GitHub Pages y Draw.io. Se precisan versiones objetivo y se incorporan seguridad, persistencia, construcción y pruebas. El prototipo HTML sustituye a Figma para facilitar la navegación desde GitHub Pages. Las versiones de parche se fijarán en el proyecto Maven durante la implementación; los servicios web gestionados no tienen una versión local fijada.</p></section>
 <div class="pager"><a class="btn-nav" href="#analisis">← Anterior: Análisis</a><a class="btn-nav sig" href="#inicio">⌂ Volver al inicio</a></div></main></div>
-
 <footer>
 <p>Sistema de Control de Inventario para un Minisúper</p>
 <p>Trabajo Práctico Integrador · Ingeniería de Software</p>
