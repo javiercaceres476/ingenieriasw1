@@ -284,11 +284,52 @@ Los diagramas de secuencia representan la interacción entre los usuarios, la in
 
 ## 5. Diseño de interfaz de usuario
 
-**[Nombre de la pantalla] — alta fidelidad:**
+Las interfaces de alta fidelidad del sistema StockMini estarán orientadas a facilitar el uso por parte de la propietaria y los encargados del Minisúper La Candelaria.
 
-`[Insertar imagen o enlace a prototipo navegable: diagramas/ui-pantalla1.png]`
+El diseño utilizará una interfaz web sencilla, con colores uniformes, formularios claros, mensajes de validación y un menú de navegación que permita acceder a las funcionalidades principales.
 
-**Prototipo navegable (si aplica):** [enlace a Figma / similar]
+Se mantendrán los campos, acciones y flujos establecidos en los casos de uso y wireframes de la etapa de Análisis.
+
+### Pantallas principales — alta fidelidad
+
+| Pantalla | Descripción | Caso de uso |
+|---|---|---|
+| Inicio de sesión | Formulario con nombre de usuario y contraseña. Permite acceder según el rol asignado. | CU-01 |
+| Panel principal | Presenta un resumen del inventario, alertas de bajo stock y movimientos recientes. | CU-08, CU-09, CU-10 |
+| Gestión de productos | Permite registrar, modificar, buscar y desactivar productos. | CU-02, CU-03, CU-04, CU-05 |
+| Registrar entrada | Permite seleccionar un producto, ingresar la cantidad, fecha y observación opcional. | CU-06 |
+| Registrar salida | Permite seleccionar un producto, cantidad, fecha y motivo de salida. Muestra el stock actual, mínimo y resultante. | CU-07 |
+| Bajo stock | Muestra los productos con existencias inferiores al mínimo, cantidad disponible y faltante. Permite acceder al registro de una entrada. | CU-08 |
+| Inventario actual | Permite consultar productos, categorías, unidades de medida, existencias y estados. | CU-09 |
+| Historial de movimientos | Permite consultar entradas y salidas mediante filtros por producto y fecha. | CU-10 |
+| Gestión de usuarios | Permite registrar usuarios, asignar roles y desactivar cuentas. | CU-11 |
+
+### Permisos de navegación
+
+| Funcionalidad | Administrador | Encargado |
+|---|---|---|
+| Iniciar sesión | Sí | Sí |
+| Registrar productos | Sí | No |
+| Modificar productos | Sí | No |
+| Desactivar productos | Sí | No |
+| Buscar productos | Sí | Sí |
+| Registrar entradas | Sí | Sí |
+| Registrar salidas | Sí | Sí |
+| Consultar bajo stock | Sí | Sí |
+| Consultar inventario | Sí | Sí |
+| Consultar historial | Sí | Sí |
+| Gestionar usuarios | Sí | No |
+
+Los permisos serán verificados en el servidor, además de adaptar las opciones visibles en la interfaz según el rol del usuario.
+
+*Prototipo navegable:*
+
+[Acceder al prototipo de alta fidelidad de StockMini](StockMini_Prototipo.html)
+
+El prototipo fue planteado mediante HTML, CSS y JavaScript como alternativa a Figma, permitiendo representar las principales pantallas y simular la navegación del sistema directamente desde GitHub Pages.
+
+El prototipo utiliza datos de demostración y no está conectado a una base de datos real. Su finalidad es validar la interfaz y la experiencia de usuario antes de la implementación definitiva.
+
 
 ---
 
@@ -296,8 +337,13 @@ Los diagramas de secuencia representan la interacción entre los usuarios, la in
 
 | Patrón | Dónde se aplica | Por qué |
 |---|---|---|
-| [ej. MVC] | [módulo o capa] | [beneficio que aporta] |
-| [ej. Repository] | [módulo o capa] | [beneficio que aporta] |
+| MVC (Modelo-Vista-Controlador) | Entidades, interfaces web y clases ProductoController, MovimientoController, InventarioController y UsuarioController. | Permite separar los datos, la presentación y el procesamiento de las solicitudes, evitando incorporar lógica del negocio directamente en la interfaz. |
+| Repository | ProductoRepository, MovimientoRepository, UsuarioRepository, CategoriaRepository y RolRepository. | Permite centralizar las operaciones de acceso a MySQL y evitar que los servicios dependan directamente de consultas SQL. |
+| Service Layer | ProductoService, MovimientoService, InventarioService y UsuarioService. | Centraliza las reglas del negocio, como la validación de cantidades, la prevención de stock negativo y el registro transaccional de movimientos. |
+| Dependency Injection | Controladores, servicios y repositorios gestionados mediante Spring Boot. | Reduce el acoplamiento entre componentes y permite sustituir dependencias durante las pruebas unitarias. |
+| DTO (Data Transfer Object) | Comunicación entre formularios, controladores y servicios. | Permite transferir únicamente los datos necesarios y evitar la exposición de información sensible, como el hash de las contraseñas. |
+
+La aplicación de estos patrones permitirá desarrollar un sistema organizado, mantenible y coherente con la arquitectura en capas seleccionada.
 
 ---
 
