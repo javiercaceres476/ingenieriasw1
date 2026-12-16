@@ -84,9 +84,21 @@ layout: default
 
 ## 7. Diagrama de despliegue
 
-`[Insertar imagen: diagramas/despliegue.png]`
+![Diagrama de despliegue](Diagrama/despliegue.png)
 
-[Descripción de la infraestructura: servidores, servicios, dispositivos cliente y cómo se conectan.]
+El sistema estará compuesto por un dispositivo cliente, un servidor de aplicaciones y una base de datos.
+
+El usuario accederá al sistema mediante un navegador web desde una computadora.
+
+El servidor de aplicaciones ejecutará el sistema desarrollado en Java y Spring Boot, utilizando el servidor web Apache Tomcat integrado. Este componente será responsable de procesar las solicitudes y ejecutar las operaciones del inventario.
+
+La base de datos MySQL almacenará la información de los productos, categorías, usuarios, roles y movimientos.
+
+La comunicación entre el navegador y el servidor se realizará mediante HTTP o HTTPS, mientras que la comunicación entre la aplicación y la base de datos se realizará mediante JDBC y Spring Data JPA.
+
+Inicialmente, la aplicación y la base de datos podrán ejecutarse en un mismo equipo, reduciendo los costos de infraestructura. Para la implementación definitiva será necesario disponer de una computadora, debido a que actualmente el minisúper no cuenta con un equipo destinado al control del inventario.
+
+GitHub Pages será utilizado para publicar la documentación y los prototipos del proyecto, mientras que la aplicación definitiva deberá ejecutarse en un entorno compatible con Java y MySQL.
 
 ---
 
