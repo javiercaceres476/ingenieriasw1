@@ -94,9 +94,14 @@ layout: default
 
 | Tipo de prueba | Alcance | Criterio de éxito |
 |---|---|---|
-| Pruebas unitarias | [ej. lógica de negocio en el backend] | [ej. cobertura mínima del 70%] |
-| Pruebas de integración | [ej. API ↔ base de datos] | [ej. todos los endpoints responden lo esperado] |
-| Pruebas de aceptación | [ej. flujos principales con el usuario real] | [ej. el usuario valida cada caso de uso principal] |
+| Pruebas unitarias | Validación de cantidades, actualización del stock, detección de bajo stock y reglas del negocio. | Cobertura mínima del 70% de la capa de servicios y aprobación de los casos críticos. |
+| Pruebas de integración | Comunicación entre controladores, servicios, repositorios y base de datos MySQL. | Los datos se almacenan y recuperan correctamente, sin inconsistencias. |
+| Pruebas funcionales | Registro de productos, entradas, salidas, búsquedas, inventario y gestión de usuarios. | Cumplimiento de los requisitos funcionales definidos durante el análisis. |
+| Pruebas de seguridad | Inicio de sesión, almacenamiento de contraseñas y permisos según roles. | Los usuarios no autorizados no pueden acceder a funciones restringidas. |
+| Pruebas de rendimiento | Consultas y registro de movimientos con hasta 5.000 productos. | Tiempo de respuesta inferior a 2 segundos. |
+| Pruebas de usabilidad | Navegación, formularios y facilidad de utilización. | El usuario puede registrar un movimiento en un máximo de tres pasos principales. |
+| Pruebas de recuperación | Copias de seguridad y restauración de la base de datos. | La información puede recuperarse correctamente. |
+| Pruebas de aceptación | Validación de las funcionalidades principales con la propietaria del minisúper. | La cliente confirma que el sistema responde a las necesidades identificadas. |
 
 ---
 
@@ -104,10 +109,19 @@ layout: default
 
 | Componente | Tecnología confirmada | Justificación final |
 |---|---|---|
-| Lenguaje de programación | [tecnología] | [justificación] |
-| Framework | [tecnología] | [justificación] |
-| Base de datos | [tecnología] | [justificación] |
-| Otras herramientas | [ej. control de versiones, CI/CD, hosting] | [justificación] |
+| Lenguaje de programación | Java | Permite desarrollar aplicaciones utilizando programación orientada a objetos y organizar el sistema mediante clases y componentes. |
+| Framework | Spring Boot | Facilita el desarrollo de aplicaciones web y la implementación de una arquitectura en capas. |
+| Base de datos | MySQL | Permite almacenar información de manera organizada y garantizar la integridad de los movimientos del inventario. |
+| Frontend | HTML, CSS y JavaScript | Permite desarrollar interfaces web sencillas, intuitivas y accesibles desde un navegador. |
+| Acceso a datos | Spring Data JPA | Facilita la comunicación entre las entidades del sistema y la base de datos. |
+| Seguridad | Spring Security y BCrypt | Permite gestionar la autenticación, los permisos y el almacenamiento seguro de contraseñas. |
+| Gestión de dependencias | Maven | Facilita la administración de las dependencias y la compilación del proyecto. |
+| Control de versiones | Git | Permite registrar y controlar los cambios realizados durante el desarrollo. |
+| Repositorio | GitHub | Facilita el almacenamiento del proyecto y el trabajo colaborativo entre los integrantes. |
+| Publicación | GitHub Pages | Permite publicar la documentación y los prototipos estáticos del proyecto. |
+| Modelado de diagramas | Draw.io | Permite elaborar los diagramas UML y los modelos técnicos del sistema. |
+| Diseño de interfaces | Figma | Permite diseñar prototipos de alta fidelidad de las interfaces. |
+| Herramientas de pruebas | JUnit y Mockito | Permite verificar el funcionamiento de las clases y las reglas del negocio. |
 
 ---
 
