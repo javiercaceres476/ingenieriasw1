@@ -311,7 +311,7 @@ nav a.activo{text-decoration:underline}
 <div class="caja"><h3>Encargado de atención</h3><p>El personal del local. Registra movimientos y consulta existencias.</p></div>
 </div>
 <h3>2.1 Diagrama de casos de uso</h3>
-<img alt="Diagrama de casos de uso" class="diagrama" data-img="casos-de-uso" src="Diagrama/casos-de-uso.png"/>
+<img alt="Diagrama de casos de uso" class="diagrama" data-img="casos-de-uso" src="diagrama/casos-de-uso.png"/>
 <table><thead><tr><th>Caso de uso</th><th>Administrador</th><th>Encargado</th></tr></thead><tbody>
 <tr><td>CU-01 Iniciar sesión</td><td class="c">✔</td><td class="c">✔</td></tr>
 <tr><td>CU-02 Registrar producto</td><td class="c">✔</td><td></td></tr>
@@ -369,27 +369,27 @@ nav a.activo{text-decoration:underline}
 <div class="destacado">Los demás casos de uso (CU-03, CU-04, CU-05, CU-09, CU-10 y CU-11) siguen la misma estructura y se detallarán si la cátedra lo requiere.</div>
 </section>
 <section id="dominio"><span class="numero">03</span><h2>Modelo de dominio</h2>
-<img alt="Diagrama de clases conceptual" class="diagrama" data-img="modelo-dominio" src="Diagrama/modelo-dominio.png" style="max-width:480px"/>
+<img alt="Diagrama de clases conceptual" class="diagrama" data-img="modelo-dominio" src="diagrama/modelo-dominio.png" style="max-width:480px"/>
 <p>El <strong>Producto</strong> es el centro del dominio: tiene una cantidad disponible (stock) y un stock mínimo. Cada cambio en esa cantidad se origina en un <strong>Movimiento</strong>, que puede ser una <strong>Entrada</strong> (reposición) o una <strong>Salida</strong> (con su motivo). Cada movimiento lo registra un <strong>Usuario</strong>, cuyo <strong>Rol</strong> define qué puede hacer. Los productos se agrupan en <strong>Categorías</strong>. Los términos coinciden con el glosario de la Conceptualización.</p>
 </section>
 <section id="comportamiento"><span class="numero">04</span><h2>Diagramas de comportamiento</h2>
 <h3>Diagrama de secuencia: registrar salida (CU-07)</h3>
-<img alt="Diagrama de secuencia de registrar salida" class="diagrama" data-img="secuencia-registrar-salida" src="Diagrama/secuencia-registrar-salida.png" style="max-width:640px"/>
+<img alt="Diagrama de secuencia de registrar salida" class="diagrama" data-img="secuencia-registrar-salida" src="diagrama/secuencia-registrar-salida.png" style="max-width:640px"/>
 <p>El sistema valida la cantidad contra el stock antes de guardar, y el movimiento y la actualización del stock se guardan juntos. Si el stock queda por debajo del mínimo, se muestra una alerta.</p>
 </section>
 <section id="mockups"><span class="numero">05</span><h2>Prototipo de interfaz (mockups)</h2>
 <div class="destacado">Prototipos de las pantallas principales del sistema (nombre provisional: StockMini). Los de alta fidelidad en Figma se presentarán en la Entrega 3.</div>
 <h3>Pantalla: inicio de sesión (CU-01)</h3>
-<img alt="Mockup de inicio de sesión" class="diagrama" data-img="mockup-login" src="Diagrama/mockup-login.png" style="max-width:100%"/>
+<img alt="Mockup de inicio de sesión" class="diagrama" data-img="mockup-login" src="diagrama/mockup-login.png" style="max-width:100%"/>
 <p>El usuario ingresa su nombre de usuario y contraseña; el sistema muestra el menú según su rol.</p>
 <h3>Pantalla: inventario actual (CU-05 y CU-09)</h3>
-<img alt="Mockup del inventario actual" class="diagrama" data-img="mockup-inventario" src="Diagrama/mockup-inventario.png"/>
+<img alt="Mockup del inventario actual" class="diagrama" data-img="mockup-inventario" src="diagrama/mockup-inventario.png"/>
 <p>Permite buscar productos y ver de un vistazo su stock, su mínimo y su estado; los productos con bajo stock se resaltan. Desde aquí se accede a registrar entradas y salidas.</p>
 <h3>Pantalla: registrar salida (CU-07)</h3>
-<img alt="Mockup de registrar salida" class="diagrama" data-img="mockup-registrar-salida" src="Diagrama/mockup-registrar-salida.png" style="max-width:100%"/>
+<img alt="Mockup de registrar salida" class="diagrama" data-img="mockup-registrar-salida" src="diagrama/mockup-registrar-salida.png" style="max-width:100%"/>
 <p>Registra una salida en pocos pasos y muestra el stock actual y el mínimo para evitar errores. El motivo es obligatorio.</p>
 <h3>Pantalla: productos con bajo stock (CU-08)</h3>
-<img alt="Mockup de productos con bajo stock" class="diagrama" data-img="mockup-bajo-stock" src="Diagrama/mockup-bajo-stock.png" style="max-width:100%"/>
+<img alt="Mockup de productos con bajo stock" class="diagrama" data-img="mockup-bajo-stock" src="diagrama/mockup-bajo-stock.png" style="max-width:100%"/>
 <p>Muestra qué productos hay que reponer y cuánto falta para llegar al mínimo, y permite pasar directamente a registrar una entrada.</p>
 </section>
 <section id="reglas"><span class="numero">06</span><h2>Reglas del negocio</h2>
@@ -432,7 +432,7 @@ nav a.activo{text-decoration:underline}
 <section id="arquitectura"><span class="numero">01</span><h2>Arquitectura del sistema</h2>
 <p><strong>Estilo arquitectónico elegido:</strong> arquitectura monolítica en capas, con comunicación cliente-servidor y patrón MVC en la presentación.</p>
 <p><strong>Diagrama de arquitectura:</strong></p>
-<p><a href="Diagrama/arquitectura.png" rel="noopener" target="_blank" title="Abrir diagrama en tamaño completo"><img alt="Arquitectura lógica de StockMini" class="diagrama" loading="lazy" src="Diagrama/arquitectura.png"/></a></p>
+<p><a href="diagrama/arquitectura.png" rel="noopener" target="_blank" title="Abrir diagrama en tamaño completo"><img alt="Arquitectura lógica de StockMini" class="diagrama" loading="lazy" src="diagrama/arquitectura.png"/></a></p>
 <div class="diseno-tabla"><table>
 <thead>
 <tr class="header">
@@ -518,7 +518,7 @@ nav a.activo{text-decoration:underline}
 </div><p>La autorización se aplica en el servidor, no solo ocultando botones de la interfaz. Al cambiar el rol o desactivar una cuenta, sus sesiones existentes se invalidan para que no conserve permisos anteriores. Los clientes del local no acceden al sistema.</p>
 <h3>Relación con los requisitos no funcionales</h3><div class="diseno-tabla"><table><thead><tr><th>Requisito</th><th>Decisión de diseño</th></tr></thead><tbody><tr><td>RNF-01</td><td>Índices por código, categoría y fecha; saldo almacenado y consultas paginadas para responder en menos de 2 segundos con 5.000 productos.</td></tr><tr><td>RNF-02</td><td>Spring Security y BCrypt; autorización en servidor.</td></tr><tr><td>RNF-03 / RNF-04</td><td>Interfaz web y movimientos en tres pasos.</td></tr><tr><td>RNF-05</td><td>Transacciones InnoDB y bloqueo de producto para evitar stock negativo.</td></tr><tr><td>RNF-06</td><td>Respaldo diario y restauración comprobada.</td></tr><tr><td>RNF-07 / RNF-08</td><td>Monolito en un equipo y separación de responsabilidades para reducir costos y facilitar mantenimiento.</td></tr></tbody></table></div></section>
 <section id="clases"><span class="numero">02</span><h2>Diagrama de clases de diseño</h2>
-<p><a href="Diagrama/clases-diseno.png" rel="noopener" target="_blank" title="Abrir diagrama en tamaño completo"><img alt="Clases de entidades" class="diagrama" loading="lazy" src="Diagrama/clases-diseno.png"/></a></p>
+<p><a href="diagrama/clases-diseno.png" rel="noopener" target="_blank" title="Abrir diagrama en tamaño completo"><img alt="Clases de entidades" class="diagrama" loading="lazy" src="diagrama/clases-diseno.png"/></a></p>
 <p>El modelo conceptual de la Entrega 2 se transforma en clases con atributos, tipos, métodos y relaciones. Para simplificar la persistencia, Entrada y Salida se representan mediante una única clase Movimiento con el atributo tipo (ENTRADA o SALIDA), y el motivo es obligatorio únicamente para la salida. Se mantiene el comportamiento del análisis.</p>
 <div class="diseno-tabla"><table>
 <thead>
@@ -552,13 +552,13 @@ nav a.activo{text-decoration:underline}
 </table>
 </div><p><strong>Relaciones:</strong> una categoría agrupa cero o muchos productos; cada producto tiene una categoría. Un producto puede tener muchos movimientos, pero cada movimiento corresponde a un solo producto. Un usuario registra cero o muchos movimientos, y cada movimiento tiene un usuario. Cada usuario tiene un rol y un rol puede pertenecer a varios usuarios.</p>
 <h3 id="clases-de-aplicación">Clases de aplicación</h3>
-<p><a href="Diagrama/clases-aplicacion.png" rel="noopener" target="_blank" title="Abrir diagrama en tamaño completo"><img alt="Controladores, servicios y repositorios" class="diagrama" loading="lazy" src="Diagrama/clases-aplicacion.png"/></a></p>
+<p><a href="diagrama/clases-aplicacion.png" rel="noopener" target="_blank" title="Abrir diagrama en tamaño completo"><img alt="Controladores, servicios y repositorios" class="diagrama" loading="lazy" src="diagrama/clases-aplicacion.png"/></a></p>
 <p>Los controladores reciben datos mediante DTO (objetos de transferencia de datos). Los servicios aplican reglas y coordinan el acceso a los repositorios. ProductoService también consulta categorías y usa MovimientoService para registrar el stock inicial; UsuarioService accede a los roles. Los repositorios de Categoría y Rol son auxiliares y no se muestran en el diagrama de dependencias principales para mantener su legibilidad.</p>
 <p><strong>Decisiones de diseño:</strong> Producto conserva stockActual para responder rápidamente las consultas. El stock no se modifica directamente desde el formulario de edición. La cantidad inicial, cuando es mayor que cero, se registra como entrada inicial en la misma transacción de creación. El stock mínimo no se confunde con el stock actual. La condición de bajo stock se calcula, no se almacena en otra columna.</p>
 </section>
 <section id="basedatos"><span class="numero">03</span><h2>Diseño de base de datos</h2>
 <p><strong>Modelo entidad-relación / diagrama físico:</strong></p>
-<p><a href="Diagrama/modelo-er.png" rel="noopener" target="_blank" title="Abrir diagrama en tamaño completo"><img alt="Modelo físico del inventario" class="diagrama" loading="lazy" src="Diagrama/modelo-er.png"/></a></p>
+<p><a href="diagrama/modelo-er.png" rel="noopener" target="_blank" title="Abrir diagrama en tamaño completo"><img alt="Modelo físico del inventario" class="diagrama" loading="lazy" src="diagrama/modelo-er.png"/></a></p>
 <p>Se propone una base de datos relacional MySQL llamada stockmini con cinco tablas. PK significa clave primaria; FK, clave foránea; UQ, valor único; y NN, no admite valores nulos. Se usan DECIMAL para evitar errores de redondeo y permitir cantidades por peso o volumen.</p>
 <h3 id="diccionario-de-datos">Diccionario de datos</h3>
 <h3 id="tabla-categorias">Tabla: categorias</h3>
@@ -787,14 +787,14 @@ nav a.activo{text-decoration:underline}
 <li>Los movimientos no se editan ni eliminan. Un error se corrige con un nuevo movimiento de ajuste, de entrada o salida, según corresponda.</li>
 <li>Las categorías y los dos roles se cargan como datos iniciales; su administración independiente queda fuera del alcance de la primera versión.</li>
 </ul>
-<p><a href="Diagrama/esquema_stockmini.sql">Consultar el esquema SQL propuesto</a>.</p>
+<p><a href="diagrama/esquema_stockmini.sql">Consultar el esquema SQL propuesto</a>.</p>
 </section>
 <section id="secuencia"><span class="numero">04</span><h2>Diagramas de secuencia de diseño</h2>
 <p>Los diagramas muestran los mensajes técnicos desde el navegador hasta MySQL. Todos los flujos protegidos requieren una sesión válida.</p>
 <h3 id="cu-07--registrar-salida">CU-07 · Registrar salida</h3>
-<p><a href="Diagrama/secuencia-diseno-salida.png" rel="noopener" target="_blank" title="Abrir diagrama en tamaño completo"><img alt="Secuencia técnica de registro de salida" class="diagrama" loading="lazy" src="Diagrama/secuencia-diseno-salida.png"/></a></p>
+<p><a href="diagrama/secuencia-diseno-salida.png" rel="noopener" target="_blank" title="Abrir diagrama en tamaño completo"><img alt="Secuencia técnica de registro de salida" class="diagrama" loading="lazy" src="diagrama/secuencia-diseno-salida.png"/></a></p>
 <p>MovimientoService bloquea el producto, valida que exista y esté activo, que la cantidad sea positiva, que no supere el stock disponible y que el motivo sea válido. Resta la cantidad, inserta el movimiento y confirma la transacción. Devuelve el nuevo stock y una alerta si queda por debajo del mínimo. Si la cantidad supera las existencias, falta el motivo o falla la persistencia, rechaza la operación sin modificar nada.</p>
-<h3>CU-01 · Iniciar sesión</h3><p><a href="Diagrama/secuencia-diseno-login.png" rel="noopener" target="_blank"><img alt="CU-01 · Iniciar sesión" class="diagrama" loading="lazy" src="Diagrama/secuencia-diseno-login.png"/></a></p><p>Spring Security consulta al usuario mediante el servicio y repositorio; verifica BCrypt y estado activo. Si las credenciales son inválidas, deniega el acceso.</p><h3>CU-02 · Registrar producto</h3><p><a href="Diagrama/secuencia-diseno-producto.png" rel="noopener" target="_blank"><img alt="CU-02 · Registrar producto" class="diagrama" loading="lazy" src="Diagrama/secuencia-diseno-producto.png"/></a></p><p>ProductoController delega en ProductoService; se valida el código único y la categoría, se guarda el producto y se registra una entrada inicial si corresponde. Ante duplicidad se rechaza la solicitud.</p><h3>CU-06 · Registrar entrada</h3><p><a href="Diagrama/secuencia-diseno-entrada.png" rel="noopener" target="_blank"><img alt="CU-06 · Registrar entrada" class="diagrama" loading="lazy" src="Diagrama/secuencia-diseno-entrada.png"/></a></p><p>MovimientoController delega en MovimientoService; se bloquea el producto, se valida cantidad positiva y estado activo, se registra la entrada y se actualiza el saldo en una transacción. Ante error se revierte.</p><h3>CU-08 · Consultar bajo stock</h3><p><a href="Diagrama/secuencia-diseno-bajo-stock.png" rel="noopener" target="_blank"><img alt="CU-08 · Consultar bajo stock" class="diagrama" loading="lazy" src="Diagrama/secuencia-diseno-bajo-stock.png"/></a></p><p>InventarioController solicita al servicio los productos activos con stock inferior al mínimo; el repositorio consulta MySQL y se calcula el faltante. Si no hay resultados se muestra una lista vacía.</p></section>
+<h3>CU-01 · Iniciar sesión</h3><p><a href="diagrama/secuencia-diseno-login.png" rel="noopener" target="_blank"><img alt="CU-01 · Iniciar sesión" class="diagrama" loading="lazy" src="diagrama/secuencia-diseno-login.png"/></a></p><p>Spring Security consulta al usuario mediante el servicio y repositorio; verifica BCrypt y estado activo. Si las credenciales son inválidas, deniega el acceso.</p><h3>CU-02 · Registrar producto</h3><p><a href="diagrama/secuencia-diseno-producto.png" rel="noopener" target="_blank"><img alt="CU-02 · Registrar producto" class="diagrama" loading="lazy" src="diagrama/secuencia-diseno-producto.png"/></a></p><p>ProductoController delega en ProductoService; se valida el código único y la categoría, se guarda el producto y se registra una entrada inicial si corresponde. Ante duplicidad se rechaza la solicitud.</p><h3>CU-06 · Registrar entrada</h3><p><a href="diagrama/secuencia-diseno-entrada.png" rel="noopener" target="_blank"><img alt="CU-06 · Registrar entrada" class="diagrama" loading="lazy" src="diagrama/secuencia-diseno-entrada.png"/></a></p><p>MovimientoController delega en MovimientoService; se bloquea el producto, se valida cantidad positiva y estado activo, se registra la entrada y se actualiza el saldo en una transacción. Ante error se revierte.</p><h3>CU-08 · Consultar bajo stock</h3><p><a href="diagrama/secuencia-diseno-bajo-stock.png" rel="noopener" target="_blank"><img alt="CU-08 · Consultar bajo stock" class="diagrama" loading="lazy" src="diagrama/secuencia-diseno-bajo-stock.png"/></a></p><p>InventarioController solicita al servicio los productos activos con stock inferior al mínimo; el repositorio consulta MySQL y se calcula el faltante. Si no hay resultados se muestra una lista vacía.</p></section>
 <section id="interfaz"><span class="numero">05</span><h2>Diseño de interfaz de usuario</h2>
 <p><strong>Prototipo navegable de alta fidelidad:</strong> <a class="btn-nav sig" href="StockMini_Prototipo.html" rel="noopener" target="_blank">Abrir StockMini — Minisúper La Candelaria</a>.</p>
 <p>El prototipo web utiliza HTML, CSS y JavaScript como alternativa a Figma contemplada en la consigna. Permite explorar los flujos con productos ficticios. No se conecta con MySQL ni implementa la seguridad real del sistema.</p>
@@ -893,7 +893,7 @@ nav a.activo{text-decoration:underline}
 </div><p>No se incorporan patrones complejos innecesarios. La cantidad del movimiento y la operación de stock se coordinan mediante una transacción de servicio.</p>
 </section>
 <section id="despliegue"><span class="numero">07</span><h2>Diagrama de despliegue</h2>
-<p><a href="Diagrama/despliegue.png" rel="noopener" target="_blank" title="Abrir diagrama en tamaño completo"><img alt="Despliegue inicial en un equipo" class="diagrama" loading="lazy" src="Diagrama/despliegue.png"/></a></p>
+<p><a href="diagrama/despliegue.png" rel="noopener" target="_blank" title="Abrir diagrama en tamaño completo"><img alt="Despliegue inicial en un equipo" class="diagrama" loading="lazy" src="diagrama/despliegue.png"/></a></p>
 <p>La solución se propone para un solo equipo del minisúper que deberá facilitarse o adquirirse, ya que actualmente el negocio no dispone de computadora destinada al inventario.</p>
 <ul>
 <li><strong>Cliente:</strong> navegador web común en el mismo equipo; accederá inicialmente por una dirección local (127.0.0.1:8080).</li>
@@ -1047,7 +1047,7 @@ window.addEventListener('hashchange',ruta);ruta();
 </script>
 <script>
 (function(){
-var C=['Diagrama','diagrama','Diagramas','diagramas'],E=['.png','.png.jpeg','.jpeg','.jpg'];
+var C=['diagrama','Diagrama','diagramas','Diagramas'],E=['.png','.png.jpeg','.jpeg','.jpg'];
 document.querySelectorAll('img[data-img]').forEach(function(im){
 var l=[];C.forEach(function(c){E.forEach(function(e){l.push(c+'/'+im.getAttribute('data-img')+e)})});
 var i=0;im.onerror=function(){i++;if(i<l.length){im.src=l[i]}};im.src=l[0];
